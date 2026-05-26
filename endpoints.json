@@ -1,0 +1,144 @@
+{
+  "info": { 
+    "name": "Org Structure API", 
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" 
+  },
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { 
+          "raw": "{{base_url}}/health", 
+          "host": ["{{base_url}}"], 
+          "path": ["health"] 
+        }
+      }
+    },
+    {
+      "name": "2. Create Root Department",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { 
+          "mode": "raw", 
+          "raw": "{\n    \"name\": \"IT\",\n    \"parent_id\": null\n}" 
+        },
+        "url": { 
+          "raw": "{{base_url}}/departments/", 
+          "host": ["{{base_url}}"], 
+          "path": ["departments", ""] 
+        }
+      }
+    },
+    {
+      "name": "3. Create Child Department",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { 
+          "mode": "raw", 
+          "raw": "{\n    \"name\": \"Backend\",\n    \"parent_id\": {{dept_id}}\n}" 
+        },
+        "url": { 
+          "raw": "{{base_url}}/departments/", 
+          "host": ["{{base_url}}"], 
+          "path": ["departments", ""] 
+        }
+      }
+    },
+    {
+      "name": "4. Get Department with params",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { 
+          "raw": "{{base_url}}/departments/{{dept_id}}?depth=2&include_employees=true", 
+          "host": ["{{base_url}}"], 
+          "path": ["departments", "{{dept_id}}"], 
+          "query": [
+            { "key": "depth", "value": "2" }, 
+            { "key": "include_employees", "value": "true" }
+          ] 
+        }
+      }
+    },
+    {
+      "name": "5. Create Employee",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { 
+          "mode": "raw", 
+          "raw": "{\n    \"full_name\": \"Иван Иванов\",\n    \"position\": \"Go Developer\",\n    \"hired_at\": \"2024-01-15T00:00:00Z\"\n}" 
+        },
+        "url": { 
+          "raw": "{{base_url}}/departments/{{dept_id}}/employees/", 
+          "host": ["{{base_url}}"], 
+          "path": ["departments", "{{dept_id}}", "employees", ""] 
+        }
+      }
+    },
+    {
+      "name": "6. Update Department",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { 
+          "mode": "raw", 
+          "raw": "{\n    \"name\": \"Backend Team\"\n}" 
+        },
+        "url": { 
+          "raw": "{{base_url}}/departments/{{dept_id}}", 
+          "host": ["{{base_url}}"], 
+          "path": ["departments", "{{dept_id}}"] 
+        }
+      }
+    },
+    {
+      "name": "7. Delete Department (cascade)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": { 
+          "raw": "{{base_url}}/departments/{{dept_id}}?mode=cascade", 
+          "host": ["{{base_url}}"], 
+          "path": ["departments", "{{dept_id}}"], 
+          "query": [
+            { "key": "mode", "value": "cascade" }
+          ] 
+        }
+      }
+    },
+    {
+      "name": "8. Delete Department (reassign)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": { 
+          "raw": "{{base_url}}/departments/{{dept_id}}?mode=reassign&reassign_to_department_id={{new_dept_id}}", 
+          "host": ["{{base_url}}"], 
+          "path": ["departments", "{{dept_id}}"], 
+          "query": [
+            { "key": "mode", "value": "reassign" }, 
+            { "key": "reassign_to_department_id", "value": "{{new_dept_id}}" }
+          ] 
+        }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8080" },
+    { "key": "dept_id", "value": "1" },
+    { "key": "new_dept_id", "value": "2" }
+  ]
+}
